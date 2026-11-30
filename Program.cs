@@ -112,6 +112,8 @@ builder.Services.AddScoped<ILeaveService, LeaveService>();
 //risha
 builder.Services.AddScoped<PayComponentsDAL>();
 builder.Services.AddScoped<PayComponentsBAL>();
+builder.Services.AddScoped<PayMatrixDAL>();
+builder.Services.AddScoped<PayMatrixBAL>();
 builder.Services.AddScoped<SalaryConfigurationDAL>();
 builder.Services.AddScoped<SalaryConfigurationBAL>();
 
