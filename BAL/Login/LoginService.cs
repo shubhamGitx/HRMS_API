@@ -76,7 +76,13 @@ public sealed class LoginService(
         await auditService.WriteAsync(new LoginAuditEntry(
             user.UserId, role.ToString(), LoginAuditEvents.LoginSuccess, true,
             UserRoleId: user.RoleId, LoginSessionId: loginSessionId), cancellationToken);
-        var landingRoute = role == UserRole.Employee ? "/dashboard?role=employee" : "/dashboard?role=admin";
+        var landingRoute = role == UserRole.Employee
+            ? "/dashboard?role=employee"
+            : string.Equals(user.RoleCode?.Trim(), "SMAKER", StringComparison.OrdinalIgnoreCase)
+                ? "/dashboard?role=maker"
+                : string.Equals(user.RoleCode?.Trim(), "DDO", StringComparison.OrdinalIgnoreCase)
+                    ? "/dashboard?role=ddo"
+                : "/dashboard?role=admin";
         return (true, "Login successful.", new LoginResponse(token, expiresAt, authenticatedUser, landingRoute));
     }
 
